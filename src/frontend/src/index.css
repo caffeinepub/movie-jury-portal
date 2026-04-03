@@ -1,0 +1,445 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Dark cinematic palette */
+    --background: 0.12 0.004 250;
+    --foreground: 0.93 0.008 80;
+    --card: 0.15 0.004 250;
+    --card-foreground: 0.93 0.008 80;
+    --popover: 0.17 0.004 250;
+    --popover-foreground: 0.93 0.008 80;
+    /* Gold primary */
+    --primary: 0.72 0.12 80;
+    --primary-foreground: 0.12 0.004 250;
+    --secondary: 0.2 0.004 250;
+    --secondary-foreground: 0.8 0.008 80;
+    --muted: 0.18 0.004 250;
+    --muted-foreground: 0.55 0.006 80;
+    --accent: 0.22 0.004 250;
+    --accent-foreground: 0.93 0.008 80;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.25 0.004 250;
+    --input: 0.17 0.005 250;
+    --ring: 0.72 0.12 80;
+    --gold: 0.72 0.12 80;
+    --gold-bright: 0.76 0.13 80;
+    --gold-dim: 0.6 0.1 78;
+    --silver: 0.8 0.006 250;
+    --bronze: 0.58 0.09 55;
+    --chart-1: 0.72 0.12 80;
+    --chart-2: 0.8 0.006 250;
+    --chart-3: 0.58 0.09 55;
+    --chart-4: 0.646 0.222 41.116;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.15 0.004 250;
+    --sidebar-foreground: 0.93 0.008 80;
+    --sidebar-primary: 0.72 0.12 80;
+    --sidebar-primary-foreground: 0.12 0.004 250;
+    --sidebar-accent: 0.2 0.004 250;
+    --sidebar-accent-foreground: 0.93 0.008 80;
+    --sidebar-border: 0.25 0.004 250;
+    --sidebar-ring: 0.72 0.12 80;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", "Inter", system-ui, sans-serif;
+    background: oklch(0.1 0.005 250);
+    background-image: radial-gradient(
+        ellipse 80% 50% at 50% -20%,
+        oklch(0.2 0.012 75 / 0.15),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 40% 30% at 80% 80%,
+        oklch(0.12 0.008 75 / 0.08),
+        transparent
+      );
+    min-height: 100vh;
+  }
+}
+
+/* ==================== FONT FACES ==================== */
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* ==================== CUSTOM RANGE SLIDERS ==================== */
+.gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: oklch(0.22 0.004 250);
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: oklch(0.72 0.12 80);
+  box-shadow: 0 0 8px oklch(0.72 0.12 80 / 0.6), 0 0 16px
+    oklch(0.72 0.12 80 / 0.3);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 2px solid oklch(0.85 0.1 80);
+}
+
+.gold-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 12px oklch(0.72 0.12 80 / 0.8), 0 0 24px
+    oklch(0.72 0.12 80 / 0.4);
+}
+
+.gold-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: oklch(0.72 0.12 80);
+  box-shadow: 0 0 8px oklch(0.72 0.12 80 / 0.6);
+  cursor: pointer;
+  border: 2px solid oklch(0.85 0.1 80);
+}
+
+.gold-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* ==================== GOLD GLOW EFFECTS ==================== */
+.gold-glow {
+  box-shadow: 0 0 20px oklch(0.72 0.12 80 / 0.2), 0 0 40px
+    oklch(0.72 0.12 80 / 0.1), inset 0 1px 0 oklch(0.72 0.12 80 / 0.15);
+}
+
+.gold-glow-strong {
+  box-shadow: 0 0 30px oklch(0.72 0.12 80 / 0.35), 0 0 60px
+    oklch(0.72 0.12 80 / 0.2);
+}
+
+.gold-text-glow {
+  text-shadow: 0 0 20px oklch(0.72 0.12 80 / 0.6), 0 0 40px
+    oklch(0.72 0.12 80 / 0.3);
+}
+
+/* ==================== CINZEL DISPLAY ==================== */
+.font-cinzel {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  letter-spacing: 0.08em;
+}
+
+/* ==================== CARD STYLES ==================== */
+.cinema-card {
+  background: oklch(0.15 0.004 250);
+  border: 1px solid oklch(0.25 0.004 250);
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cinema-card:hover {
+  border-color: oklch(0.35 0.006 80);
+  box-shadow: 0 0 16px oklch(0.72 0.12 80 / 0.08);
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.12 0.004 250);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.006 250);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.6 0.08 80);
+}
+
+/* ==================== TABLE ROW HIGHLIGHT ==================== */
+.row-gold-highlight {
+  background: oklch(0.72 0.12 80 / 0.08) !important;
+  border-left: 3px solid oklch(0.72 0.12 80);
+}
+
+.row-gold-highlight:hover {
+  background: oklch(0.72 0.12 80 / 0.12) !important;
+}
+
+/* ==================== NAV ACTIVE ==================== */
+.nav-active {
+  color: oklch(0.72 0.12 80);
+  position: relative;
+}
+
+.nav-active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: oklch(0.72 0.12 80);
+  border-radius: 1px;
+}
+
+/* ==================== SHIMMER ANIMATION ==================== */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.18 0.004 250) 25%,
+    oklch(0.24 0.004 250) 50%,
+    oklch(0.18 0.004 250) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ==================== PODIUM ==================== */
+.podium-gold {
+  background: linear-gradient(
+    180deg,
+    oklch(0.72 0.12 80) 0%,
+    oklch(0.58 0.1 78) 100%
+  );
+  box-shadow: 0 -4px 20px oklch(0.72 0.12 80 / 0.4), 0 0 40px
+    oklch(0.72 0.12 80 / 0.2);
+}
+
+.podium-silver {
+  background: linear-gradient(
+    180deg,
+    oklch(0.78 0.006 250) 0%,
+    oklch(0.62 0.005 250) 100%
+  );
+  box-shadow: 0 -4px 16px oklch(0.78 0.006 250 / 0.3);
+}
+
+.podium-bronze {
+  background: linear-gradient(
+    180deg,
+    oklch(0.6 0.09 55) 0%,
+    oklch(0.48 0.07 50) 100%
+  );
+  box-shadow: 0 -4px 16px oklch(0.6 0.09 55 / 0.3);
+}
+
+/* ==================== INPUT STYLES ==================== */
+.cinema-input {
+  background: oklch(0.13 0.004 250);
+  border: 1px solid oklch(0.25 0.004 250);
+  border-radius: 6px;
+  color: oklch(0.93 0.008 80);
+  padding: 10px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+}
+
+.cinema-input:focus {
+  border-color: oklch(0.72 0.12 80);
+  box-shadow: 0 0 0 3px oklch(0.72 0.12 80 / 0.15);
+}
+
+.cinema-input::placeholder {
+  color: oklch(0.45 0.005 250);
+}
+
+/* ==================== BUTTON STYLES ==================== */
+.btn-gold {
+  background: linear-gradient(
+    135deg,
+    oklch(0.72 0.12 80) 0%,
+    oklch(0.64 0.1 78) 100%
+  );
+  color: oklch(0.1 0.004 250);
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px oklch(0.72 0.12 80 / 0.3);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(
+    135deg,
+    oklch(0.76 0.13 80) 0%,
+    oklch(0.68 0.11 78) 100%
+  );
+  box-shadow: 0 6px 20px oklch(0.72 0.12 80 / 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-outline-gold {
+  background: transparent;
+  color: oklch(0.72 0.12 80);
+  border: 1px solid oklch(0.72 0.12 80 / 0.5);
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline-gold:hover {
+  background: oklch(0.72 0.12 80 / 0.1);
+  border-color: oklch(0.72 0.12 80);
+}
+
+/* ==================== SECTION DIVIDER ==================== */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0.35 0.006 80),
+    transparent
+  );
+}
+
+/* ==================== RANK BADGE ==================== */
+.rank-gold {
+  color: oklch(0.72 0.12 80);
+  font-weight: 700;
+}
+.rank-silver {
+  color: oklch(0.78 0.006 250);
+  font-weight: 700;
+}
+.rank-bronze {
+  color: oklch(0.6 0.09 55);
+  font-weight: 700;
+}
+
+/* ==================== JUROR TAB ==================== */
+.juror-tab {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid oklch(0.25 0.004 250);
+  background: transparent;
+  color: oklch(0.55 0.006 80);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.juror-tab:hover {
+  border-color: oklch(0.6 0.08 80);
+  color: oklch(0.8 0.08 80);
+}
+
+.juror-tab.active {
+  background: oklch(0.72 0.12 80 / 0.15);
+  border-color: oklch(0.72 0.12 80);
+  color: oklch(0.72 0.12 80);
+}
+
+/* ==================== FILM GRAIN OVERLAY ==================== */
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-2%, -3%);
+  }
+  20% {
+    transform: translate(3%, 2%);
+  }
+  30% {
+    transform: translate(-1%, 4%);
+  }
+  40% {
+    transform: translate(4%, -1%);
+  }
+  50% {
+    transform: translate(-3%, 3%);
+  }
+  60% {
+    transform: translate(2%, -4%);
+  }
+  70% {
+    transform: translate(-4%, 1%);
+  }
+  80% {
+    transform: translate(3%, -2%);
+  }
+  90% {
+    transform: translate(1%, 3%);
+  }
+}
